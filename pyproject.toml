@@ -3,14 +3,24 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cdbmcp"
-version = "0.1.0"
-description = "Windows resident-cdb MCP server: read-only C++ memory inspection of a live process"
+name = "fridamcp"
+version = "0.3.0"
+description = "Windows Frida+DbgHelp MCP server for read-only C++ memory inspection of a live process via symbol_query, modules, read_memory, read, count, contains, and resolve_singleton"
 requires-python = ">=3.9"
-dependencies = ["mcp>=1.0"]
+dependencies = [
+    "mcp>=1.0",
+    # Frida backend: non-interrupting memory reads + reliable function
+    # calls in the target. Optional in practice — if absent, tools that need
+    # memory reads will report the error. (frida-tools is only needed for
+    # the manual spike/probe.)
+    "frida>=16",
+]
+
+[project.optional-dependencies]
+probe = ["frida-tools"]
 
 [project.scripts]
-cdbmcp = "cdbmcp.__main__:main"
+fridamcp = "fridamcp.__main__:main"
 
 [tool.setuptools]
-packages = ["cdbmcp"]
+packages = ["fridamcp"]

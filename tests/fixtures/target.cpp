@@ -3,10 +3,10 @@
 // Build with debug info (/Zi, produces a PDB), run it, note its PID, then point
 // gdbwin at it with --pid <PID>. The program populates a singleton GameWorld
 // with a std::map<int,Player>, std::unordered_map<int,Item> and std::vector<Item>,
-// and exposes out-of-line accessors (Instance / FindPlayer) so the C++ evaluator
-// in cdb can reach nested data without needing inlined STL methods.
+// and exposes out-of-line accessors (Instance / FindPlayer) so the Frida-based
+// tools can reach nested data without needing inlined STL methods.
 //
-// Example expressions gdbwin can resolve against this process:
+// Example expressions the MCP tools can resolve against this process:
 //   GameWorld::Instance()->FindPlayer(1001)->hp
 //   GameWorld::Instance()->players[1001].items[0].name
 //   GameWorld::Instance()->items[500].value

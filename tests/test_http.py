@@ -1,7 +1,7 @@
-"""End-to-end HTTP transport test against a fake cdb.
+"""End-to-end HTTP transport test.
 
-Launches `python -m cdbmcp --transport http --auth-token s3cret` (with
-CDBMCP_CMD pointing at fake_cdb.py) on a free port, then:
+Launches `python -m fridamcp --transport http --auth-token s3cret` on a free
+port, then:
 
   1. POST initialize with NO auth -> 401.
   2. POST initialize with a valid bearer -> 200 + MCP serverInfo.
@@ -22,7 +22,6 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAKE = os.path.join(HERE, "fake_cdb.py")
 TOKEN = "s3cret"
 
 
@@ -59,14 +58,13 @@ def parse_payload(text):
 
 
 def main():
-    env = os.environ.copy()
-    env["CDBMCP_CMD"] = json.dumps([sys.executable, FAKE])
     port = free_port()
 
     proc = subprocess.Popen(
-        [sys.executable, "-m", "cdbmcp", "--pid", "0", "--pause-mode", "frozen",
+        [sys.executable, "-m", "fridamcp", "--pid", "0",
+         "--no-frida", "--no-symbol-cache",
          "--transport", "http", "--port", str(port), "--auth-token", TOKEN],
-        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     )
 
     init_body = json.dumps({

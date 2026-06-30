@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
-from cdbmcp.auth import BearerAuth, BearerMiddleware
+from fridamcp.auth import BearerAuth, BearerMiddleware
 
 
 def test_bearer_auth():

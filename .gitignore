@@ -34,3 +34,6 @@ Thumbs.db
 # Local install scripts (kept on D:\, not part of the project)
 install_vs.ps1
 vs_buildtools.exe
+
+# Local notes / diagnostic dumps (not project source)
+memory/
